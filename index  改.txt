@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>阿梅的日常身體記錄</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; border-top: 1px solid #e5e7eb; padding-bottom: env(safe-area-inset-bottom); z-index: 50; }
+        .pb-safe { padding-bottom: calc(4rem + env(safe-area-inset-bottom)); }
+        .chart-container { position: relative; height: 250px; width: 100%; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div id="root">
+        <div style="padding: 50px; text-align: center;">載入中，若久未顯示請重整...</div>
+    </div>
+
+    <script>
+        // 確認所有套件已載入
+        window.addEventListener('load', () => {
+            if (typeof React === 'undefined' || typeof lucide === 'undefined') {
+                document.getElementById('root').innerHTML = '<div style="padding:40px;text-align:center;">網路連線不穩，請重整頁面</div>';
+                return;
+            }
+            // 這裡後續若要擴充，建議將複雜的 React 元件拆成獨立的 .js 檔
+            // 目前請直接在 Netlify 上檢查 F12 控制台，確認此處是否還有報錯
+            console.log("頁面載入完成，若仍白屏，請檢查 Google Script 權限。");
+        });
+    </script>
+</body>
+</html>
